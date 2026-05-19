@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>For The People Who Love Her Well</title>
+
+  <meta name="description" content="a small thank you note for Odie’s friends.">
+  <meta property="og:title" content="For The People Who Love Her Well" />
+  <meta property="og:description" content="a small thank you note for Odie’s friends." />
+  <meta name="theme-color" content="#12100e" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #12100e;
+      --paper: #f4eadb;
+      --ink: #211a16;
+      --soft: #7d6a5c;
+      --line: rgba(33, 26, 22, 0.16);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, rgba(169,136,93,0.18), transparent 34%),
+        linear-gradient(135deg, #0d0b0a, #1b1714 55%, #0d0b0a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background-image:
+        repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.18) 0 1px, transparent 1px 4px);
+      mix-blend-mode: soft-light;
+    }
+
+    .wrap {
+      width: min(100%, 760px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter {
+      min-height: 680px;
+      background: var(--paper);
+      border-radius: 28px;
+      padding: clamp(26px, 5vw, 48px);
+      box-shadow:
+        0 28px 80px rgba(0,0,0,0.45),
+        inset 0 0 0 1px rgba(33,26,22,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(33,26,22,0.10);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .page {
+      min-height: 570px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 18px;
+    }
+
+    h1, h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: clamp(44px, 9vw, 76px);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1.02;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(21px, 4.1vw, 31px);
+      line-height: 1.42;
+      color: #2d241e;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .body-text {
+      width: min(100%, 590px);
+      max-height: 455px;
+      overflow-y: auto;
+      padding: 4px 8px 4px 2px;
+      margin: 0 auto;
+      text-align: left;
+      scrollbar-width: thin;
+    }
+
+    .body-text p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(17px, 3.5vw, 25px);
+      line-height: 1.52;
+      text-align: left;
+      margin: 0 auto 15px;
+      color: #2d241e;
+    }
+
+    .body-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .name-line {
+      font-style: italic;
+      color: #3a2f28;
+    }
+
+    .small {
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--soft);
+      font-family: "Inter", sans-serif;
+    }
+
+    .line {
+      width: 120px;
+      height: 1px;
+      background: var(--line);
+      margin: 22px auto;
+    }
+
+    .nav {
+      position: relative;
+      z-index: 4;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .nav.show {
+      display: flex;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      min-width: 106px;
+      background: #211a16;
+      color: #f7efe3;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #342821;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: #211a16;
+      border: 1px solid rgba(33,26,22,0.22);
+    }
+
+    .counter {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--soft);
+    }
+
+    .seal {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #6b2d21;
+      color: #f4eadb;
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      margin: 26px auto 0;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    }
+
+    .open-note {
+      margin-top: 24px;
+    }
+
+    .music-btn {
+      margin-top: 30px;
+    }
+
+    .audio-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 50%;
+      padding: 0;
+      background: rgba(244,234,219,0.92);
+      color: #211a16;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .audio-toggle.show {
+      display: flex;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 14px;
+      }
+
+      .letter {
+        min-height: 660px;
+        padding: 28px 22px;
+      }
+
+      .page {
+        min-height: 545px;
+      }
+
+      .body-text {
+        max-height: 430px;
+        width: 100%;
+      }
+
+      .body-text p {
+        font-size: 16.4px;
+        line-height: 1.5;
+        margin-bottom: 13px;
+      }
+
+      .nav {
+        gap: 8px;
+      }
+
+      button {
+        min-width: 88px;
+        padding: 11px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <audio id="song" src="long-live.mp3"></audio>
+  <button class="audio-toggle" id="audioToggle" onclick="toggleAudio()">♪</button>
+
+  <main class="wrap">
+    <section class="letter">
+
+      <div class="page active">
+        <div class="kicker">a letter of gratitude</div>
+        <h1>For The People<br>Who Love Her Well</h1>
+        <div class="line"></div>
+        <p>
+          A little letter for the good hearts around Odie,
+          from someone who is truly grateful she has people like you beside her.
+        </p>
+
+        <p class="small open-note">
+          made with respect, warmth, and gratitude.
+        </p>
+
+        <button class="music-btn" onclick="startLetter()">Open Letter</button>
+
+        <div class="seal">G</div>
+      </div>
+
+      <div class="page">
+        <div class="kicker">for the good hearts around her</div>
+
+        <div class="body-text">
+          <p>
+            Before anything else, thank you. I may not know every story you have shared with her,
+            every laugh you gave her, or every moment where you stayed when she needed someone.
+            But I truly want to say thank you.
+          </p>
+
+          <p>
+            Thank you for being kind to her. For staying beside her, for listening to her,
+            for making her laugh, and for giving her a place where she could feel understood.
+          </p>
+
+          <p class="name-line">
+            To Zycel, Naza, Amor, Teye, Meetak, Byca, Jesslyn, Yesha, Coral —
+            and to every other name I may not be able to mention one by one,
+            thank you for being part of the good things around her.
+          </p>
+
+          <p>
+            Thank you for loving her in the way good friends do: through small check-ins,
+            honest conversations, gentle patience, and the kind of presence that makes someone feel less alone.
+          </p>
+
+          <p>
+            Odie means a lot to me, and knowing that she has people who care for her sincerely
+            makes me feel genuinely grateful.
+          </p>
+        </div>
+      </div>
+
+      <div class="page">
+        <div class="kicker">with respect</div>
+        <h2>Please keep being good to her.</h2>
+        <p>
+          Keep making her laugh, keep reminding her that she is loved,
+          and keep being the kind of friends she can feel safe with.
+        </p>
+
+        <div class="line"></div>
+
+        <p>
+          I may not know everything you have done for her,
+          but I respect it, and I am thankful for it.
+        </p>
+
+        <p class="small">
+          With respect and gratitude,<br>
+          from Gio
+        </p>
+      </div>
+
+      <div class="nav" id="nav">
+        <button class="secondary" onclick="prevPage()">Back</button>
+        <div class="counter" id="counter">01 / 03</div>
+        <button onclick="nextPage()" id="nextBtn">Next</button>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const counter = document.getElementById("counter");
+    const nextBtn = document.getElementById("nextBtn");
+    const nav = document.getElementById("nav");
+    const song = document.getElementById("song");
+    const audioToggle = document.getElementById("audioToggle");
+
+    let current = 0;
+
+    const startTime = 18;
+    const endTime = 75;
+
+    function playSong() {
+      song.volume = 0.45;
+      song.currentTime = startTime;
+      song.play().catch(() => {});
+      audioToggle.classList.add("show");
+    }
+
+    song.addEventListener("timeupdate", () => {
+      if (song.currentTime >= endTime) {
+        song.currentTime = startTime;
+        song.play();
+      }
+    });
+
+    function startLetter() {
+      playSong();
+      current = 1;
+      nav.classList.add("show");
+      updatePage();
+    }
+
+    function updatePage() {
+      pages.forEach((page, index) => {
+        page.classList.toggle("active", index === current);
+      });
+
+      counter.textContent =
+        String(current + 1).padStart(2, "0") +
+        " / " +
+        String(pages.length).padStart(2, "0");
+
+      nextBtn.textContent = current === pages.length - 1 ? "Again" : "Next";
+
+      if (current === 0) {
+        nav.classList.remove("show");
+      } else {
+        nav.classList.add("show");
+      }
+    }
+
+    function nextPage() {
+      if (current < pages.length - 1) {
+        current++;
+      } else {
+        current = 0;
+      }
+      updatePage();
+    }
+
+    function prevPage() {
+      if (current > 1) {
+        current--;
+      } else {
+        current = 0;
+      }
+      updatePage();
+    }
+
+    function toggleAudio() {
+      if (song.paused) {
+        song.play();
+        audioToggle.textContent = "♪";
+      } else {
+        song.pause();
+        audioToggle.textContent = "×";
+      }
+    }
+
+    updatePage();
+  </script>
+</body>
+</html>
